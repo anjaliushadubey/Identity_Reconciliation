@@ -1,11 +1,14 @@
 {
-    "name": "backend_assignment_13_7",
+    "name": "identity_reconciliation",
     "version": "1.0.0",
     "main": "index.js",
     "scripts": {
         "test": "jest --detectOpenHandles",
         "start": "node server.js",
-        "dev": "cross-env NODE_ENV=development nodemon server.js"
+        "dev": "cross-env NODE_ENV=development nodemon server.js",
+        "db:migrate": "prisma migrate deploy",
+        "db:generate": "prisma generate",
+        "db:setup": "npm run db:migrate && npm run db:generate"
     },
     "jest": {
         "setupFiles": [
